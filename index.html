@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0eb">
+  <title>Estimasi Usia Memar</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <nav class="topbar" aria-label="Navigasi utama">
+      <div class="brand">
+        <span class="brand-name">Pemeriksaan Luka</span>
+      </div>
+      <span class="top-note">Alat bantu observasi</span>
+    </nav>
+
+    <header class="hero">
+      <span class="eyebrow">Pemeriksaan memar</span>
+      <h1>Estimasi usia memar</h1>
+      <p>Unggah foto untuk melihat perkiraan kategori memar. Hasil ini hanya sebagai informasi pendukung pemeriksaan.</p>
+    </header>
+
+    <main>
+      <section class="card upload-card" aria-labelledby="upload-title">
+        <div class="section-heading">
+          <span class="step" aria-hidden="true">01</span>
+          <div>
+            <h2 id="upload-title">Mulai pemeriksaan</h2>
+            <p>Pilih foto yang sudah ada atau ambil gambar baru.</p>
+          </div>
+        </div>
+        <div class="home-options" id="home-options">
+          <button class="source-option" id="choose-photo" type="button">
+            <span class="source-icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h2l1.2-1.5h6.6L16.5 6h2A1.5 1.5 0 0 1 20 7.5v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <circle cx="12" cy="12.5" r="3.2" stroke="currentColor" stroke-width="1.7"/>
+              </svg>
+            </span>
+            <span class="source-copy">
+              <strong>Pilih foto</strong>
+              <small>Unggah dari perangkat</small>
+            </span>
+          </button>
+          <button class="source-option" id="take-photo" type="button">
+            <span class="source-icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                <rect x="6.5" y="3" width="11" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/>
+                <circle cx="12" cy="16.5" r="2.4" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M10 6h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="source-copy">
+              <strong>Ambil gambar</strong>
+              <small>Buka kamera jika tersedia</small>
+            </span>
+          </button>
+        </div>
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="Pilih atau seret foto JPG atau PNG">
+          <div class="drop-content" id="drop-content">
+            <span class="upload-icon" aria-hidden="true">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="none">
+                <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <strong>Atau seret foto ke sini</strong>
+            <small>JPG atau PNG · klik area ini untuk memilih</small>
+          </div>
+          <img id="preview" alt="Pratinjau foto memar yang dipilih">
+        </div>
+        <div class="file-details" id="file-details">
+          <span class="file-name" id="file-name"></span>
+          <button class="text-button" id="remove-file" type="button">Hapus foto</button>
+        </div>
+        <input type="file" id="file" accept="image/jpeg,image/png" hidden>
+        <input type="file" id="camera-file" accept="image/jpeg,image/png" capture="environment" hidden>
+        <div class="privacy-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3 5 6v5c0 4.7 2.8 8.1 7 10 4.2-1.9 7-5.3 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Foto hanya dikirim ke server saat analisis dimulai. Hindari mengunggah foto yang menampilkan wajah, nama, atau identitas pasien.</span>
+        </div>
+        <div class="actions">
+          <button class="primary-button" id="btn" type="button" disabled>Analisis foto</button>
+        </div>
+      </section>
+
+      <aside class="side-column" aria-label="Panduan penggunaan">
+        <section class="card info-card">
+          <h2>Alur pemeriksaan</h2>
+          <div class="steps">
+            <div class="info-step">
+              <span class="mini-step">1</span>
+              <div><strong>Pilih foto</strong><span>Pastikan area memar terlihat jelas.</span></div>
+            </div>
+            <div class="info-step">
+              <span class="mini-step">2</span>
+              <div><strong>Tinjau hasil</strong><span>Perhatikan kategori dan nilai keyakinannya.</span></div>
+            </div>
+            <div class="info-step">
+              <span class="mini-step">3</span>
+              <div><strong>Gunakan pertimbangan klinis</strong><span>Selalu konfirmasi dengan pemeriksaan langsung.</span></div>
+            </div>
+          </div>
+        </section>
+        <section class="safety-card">
+          <div class="safety-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3 2.8 20h18.4L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M12 9v4m0 3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Catatan penggunaan
+          </div>
+          <p>Hasil foto tidak dapat memastikan kapan memar terjadi. Gunakan bersama pemeriksaan langsung, bukan sebagai satu-satunya dasar keputusan klinis atau forensik.</p>
+        </section>
+      </aside>
+
+      <section class="card loading" id="loading" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        Sedang menganalisis foto. Mohon tunggu sebentar…
+      </section>
+      <div class="error" id="error" role="alert"></div>
+
+      <section class="card" id="result" aria-labelledby="result-title" aria-live="polite">
+        <div class="result-top">
+          <div>
+            <div class="result-label" id="result-title">Hasil perkiraan</div>
+            <div class="main-result" id="prediksi"></div>
+          </div>
+          <div class="confidence-pill">Nilai keyakinan: <b id="conf"></b></div>
+        </div>
+        <div class="warn" id="warn" role="status"></div>
+        <div class="probability-heading">Skor setiap kategori</div>
+        <div id="bars"></div>
+        <div class="disclaimer" id="catatan"></div>
+      </section>
+    </main>
+    <footer>Alat ini tidak menggantikan pemeriksaan dan penilaian tenaga medis.</footer>
+  </div>
+</body>
+</html>
